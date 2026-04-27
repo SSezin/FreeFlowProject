@@ -1,0 +1,44 @@
+﻿@model IEnumerable<FreeFlowProject.Models.Project>
+
+@{
+    ViewData["Title"] = "Projeler Listesi";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Projelerim</h2>
+
+    <table class="table table-hover table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Proje Adı</th>
+                <th>Müşteri</th>
+                <th>Teslim Tarihi</th>
+                <th>Ücret</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ProjectName</td>
+                        <td>@item.ClientName</td>
+                        <td>@item.Deadline.ToShortDateString()</td>
+                        <td>@item.Fee.ToString("C2")</td>
+                        <td>
+                            <span class="badge bg-info text-dark">@item.Status</span>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center">Henüz eklenmiş bir proje bulunamadı.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

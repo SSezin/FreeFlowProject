@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+    <h1 class="display-4 mb-4">Hoş Geldin, Sezin!</h1>
+    <p class="lead">FreeFlow üzerinden projelerinin genel durumuna göz atabilirsin.</p>
+
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3 shadow">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Toplam Proje</h5>
+                    <p class="card-text display-4">@ViewBag.TotalProjects</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3 shadow">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Toplam Kazanç</h5>
+                    <p class="card-text display-4">₺@ViewBag.TotalEarnings.ToString("N0")</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-warning mb-3 shadow">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Devam Eden İşler</h5>
+                    <p class="card-text display-4">@ViewBag.ActiveProjects</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a href="/Project" class="btn btn-outline-dark btn-lg">Projelerimi Yönet</a>
+        <a href="/Project/Create" class="btn btn-primary btn-lg">Yeni Kayıt Ekle</a>
+    </div>
+</div>
